@@ -1,17 +1,19 @@
-package product
+package handler
 
 import (
 	"net/http"
 	"strconv"
 
+	"github.com/BenBera/crud-api/internal/domain"
+	"github.com/BenBera/crud-api/internal/service"
 	"github.com/gin-gonic/gin"
 )
 
 type Handler struct {
-	svc Service
+	svc service.Service
 }
 
-func NewHandler(svc Service) *Handler {
+func NewHandler(svc service.Service) *Handler {
 	return &Handler{svc: svc}
 }
 
@@ -33,13 +35,13 @@ func (h *Handler) RegisterRoutes(r *gin.Engine) {
 // @Tags products
 // @Accept json
 // @Produce json
-// @Param product body CreateProductRequest true "Product to create"
-// @Success 201 {object} Product
+// @Param product body domain.CreateProductRequest true "Product to create"
+// @Success 201 {object} domain.Product
 // @Failure 400 {object} map[string]string
 // @Failure 500 {object} map[string]string
 // @Router /products [post]
 func (h *Handler) Create(c *gin.Context) {
-	var req CreateProductRequest
+	var req domain.CreateProductRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
@@ -60,7 +62,7 @@ func (h *Handler) Create(c *gin.Context) {
 // @Tags products
 // @Produce json
 // @Param id path int true "Product ID"
-// @Success 200 {object} Product
+// @Success 200 {object} domain.Product
 // @Failure 404 {object} map[string]string
 // @Failure 500 {object} map[string]string
 // @Router /products/{id} [get]
@@ -87,8 +89,8 @@ func (h *Handler) Get(c *gin.Context) {
 // @Accept json
 // @Produce json
 // @Param id path int true "Product ID"
-// @Param product body UpdateProductRequest true "Product updates"
-// @Success 200 {object} Product
+// @Param product body domain.UpdateProductRequest true "Product updates"
+// @Success 200 {object} domain.Product
 // @Failure 400 {object} map[string]string
 // @Failure 404 {object} map[string]string
 // @Failure 500 {object} map[string]string
@@ -100,7 +102,7 @@ func (h *Handler) Update(c *gin.Context) {
 		return
 	}
 
-	var req UpdateProductRequest
+	var req domain.UpdateProductRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
@@ -143,7 +145,7 @@ func (h *Handler) Delete(c *gin.Context) {
 // @Description Get a list of all products
 // @Tags products
 // @Produce json
-// @Success 200 {array} Product
+// @Success 200 {array} domain.Product
 // @Failure 500 {object} map[string]string
 // @Router /products [get]
 func (h *Handler) List(c *gin.Context) {

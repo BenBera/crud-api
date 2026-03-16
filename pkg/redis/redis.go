@@ -7,7 +7,7 @@ import (
 	"strconv"
 
 	"github.com/redis/go-redis/v9"
-	"github.com/benbera/crud-api/pkg/config"
+	"github.com/BenBera/crud-api/pkg/config"
 )
 
 func NewClient(cfg *config.Config) (*redis.Client, error) {

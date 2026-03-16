@@ -6,7 +6,7 @@ import (
 	"log"
 
 	_ "github.com/go-sql-driver/mysql"
-	"github.com/benbera/crud-api/pkg/config"
+	"github.com/BenBera/crud-api/pkg/config"
 )
 
 func NewConnection(cfg *config.Config) (*sql.DB, error) {

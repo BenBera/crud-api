@@ -9,15 +9,14 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/benbera/crud-api/cmd/api"
-	"github.com/benbera/crud-api/pkg/config"
-	"github.com/benbera/crud-api/pkg/database"
-	"github.com/benbera/crud-api/pkg/redis"
+	"github.com/BenBera/crud-api/pkg/config"
+	"github.com/BenBera/crud-api/pkg/database"
+	"github.com/BenBera/crud-api/pkg/redis"
 )
 
 // @title CRUD API
 // @version 1.0
-// @description This is a sample CRUD API with Go best practices.
+// @description This is a CRUD API with Go best practices.
 // @host localhost:8080
 // @BasePath /
 func main() {
@@ -39,7 +38,8 @@ func main() {
 	defer rdb.Close()
 
 	// Setup router
-	router := api.SetupRouter(db, rdb)
+	router := SetupRouter(db, rdb)
+
 
 	// Server configuration
 	srv := &http.Server{
